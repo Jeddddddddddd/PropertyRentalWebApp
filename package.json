@@ -1,0 +1,24 @@
+{
+  "name": "proptrack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PropTrack - Rental Property Management & Payment Monitoring (React + Express + SQLite)",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "seed": "npm run seed -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
